@@ -1,0 +1,12 @@
+﻿.venv/
+smart_intern_ai/.venv/
+__pycache__/
+data/raw/
+models/
+data/eval/resumes.csv
+data/eval/skills_cache.json
+data/eval/labels_a.csv
+data/eval/labels_b.csv
+data/eval/labels_final.csv
+data/eval/disagreements.csv
+data/eval/postings.csv

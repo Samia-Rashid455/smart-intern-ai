@@ -1,0 +1,45 @@
+skill_a,skill_b,same
+version control,git,1
+version control software,git,1
+postgres,postgresql,1
+amazon web services,aws,1
+rest api,restful web services,1
+data analysis,data analytics,1
+object oriented programming,oop,1
+natural language processing,nlp,1
+unit testing,software testing,1
+docker,docker containers,1
+python,python programming,1
+nodejs,node.js,1
+microsoft excel,excel,1
+power bi,microsoft power bi,1
+agile,agile methodologies,1
+continuous integration,ci/cd,1
+html,html5,1
+css,css3,1
+c++,c plus plus,1
+javascript,java script,1
+sql,mysql,1
+java,javascript,0
+machine learning,deep learning,0
+postgresql,mysql,0
+python,java,0
+react,angular,0
+docker,kubernetes,0
+sql,nosql,0
+c,c++,0
+c#,c++,0
+mongodb,mysql,0
+html,css,0
+aws,azure,0
+tensorflow,pytorch,0
+flask,django,0
+data analysis,data engineering,0
+machine learning,computer vision,0
+javascript,typescript,0
+unit testing,penetration testing,0
+linux,windows,0
+redis,mongodb,0
+php,python,0
+node.js,react,0
+java,kotlin,0
