@@ -1,4 +1,4 @@
-import hashlib
+﻿import hashlib
 import json
 import math
 import os
@@ -123,7 +123,7 @@ def run_random():
         base = [int(l) for l in sub.label]
         if len(base) < 2:
             continue
-        rng = random.Random(1000 + len(p))
+        rng = random.Random(int(hashlib.sha256(p.encode()).hexdigest(), 16) % 10**6)
         ns, hs = [], []
         for _ in range(100):
             rels = base[:]
