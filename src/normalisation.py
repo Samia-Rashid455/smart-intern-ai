@@ -7,19 +7,44 @@ MASTER = "data/processed/master_skills.csv"
 VECTORS = "models/skill_vectors.npy"
 
 ALIASES = {
+    # same skill, one name
+    "agile": "agile", "agile development": "agile", "agile methodologies": "agile",
+    "agile environment": "agile",
+    "object-oriented programming": "object-oriented programming",
+    "object oriented programming": "object-oriented programming",
+    "oop": "object-oriented programming",
+    "problem solving": "problem solving", "problem-solving": "problem solving",
+    "communication skills": "communication",
+    "back-end web development": "backend development",
+    "back-end development": "backend development",
+    "backend development": "backend development",
+    "code review": "code review", "code reviews": "code review",
+    "reviewing code": "code review",
+    # keep these exactly as written (ESCO would rename them)
+    "debugging": "debugging", "troubleshooting": "troubleshooting",
+    "software development": "software development", "web services": "web services",
+    "unit testing": "unit testing",
+    # abbreviations and variants
     "ml": "machine learning", "dl": "deep learning", "nlp": "natural language processing",
     "ai": "artificial intelligence", "js": "javascript", "ts": "typescript",
     "k8s": "kubernetes", "postgres": "postgresql", "sklearn": "scikit-learn",
     "node": "node.js", "nodejs": "node.js", "reactjs": "react", "react.js": "react",
     "rest": "rest api", "restful api": "rest api", "restful apis": "rest api",
     "rest apis": "rest api", "ci/cd": "continuous integration",
-    "sql databases": "sql", "relational databases": "sql", "database": "sql",
+    "sql databases": "sql", "relational databases": "sql",
     "mysql database": "mysql", "python programming": "python",
-        "oop": "object oriented programming", "c plus plus": "c++",
-    "amazon web services": "aws", "cpp": "c++",
-    "code reviews": "code review", "agile": "agile development", "data modeling": "data modelling",
+    "c plus plus": "c++", "cpp": "c++", "amazon web services": "aws",
+    "data modeling": "data modelling",
 }
-
+ALIASES.update({
+    "time management": "time management",
+    "web development": "web development",
+    "jira": "jira",
+    "communication": "communication",
+    "unit tests": "unit testing",
+    "express.js": "express",
+    "html5": "html",
+})
 # Vague ESCO activity phrases: kept for exact matching, skipped in embedding search
 VAGUE_PREFIXES = ("use ", "apply ", "perform ", "manage ", "conduct ",
                   "provide ", "ensure ", "execute ", "operate ", "monitor ")
@@ -47,9 +72,10 @@ class Normaliser:
         out = [None] * len(phrases)
         todo = []
         for i, p in enumerate(phrases):
-            p2 = ALIASES.get(p, p)
-            if p2 in self.index:
-                out[i] = (p, p2, 1.0, "exact")
+            if p in ALIASES:                      # aliases always win
+                out[i] = (p, ALIASES[p], 1.0, "alias")
+            elif p in self.index:
+                out[i] = (p, p, 1.0, "exact")
             else:
                 todo.append(i)
         if todo:

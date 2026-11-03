@@ -10,3 +10,9 @@ data/eval/labels_b.csv
 data/eval/labels_final.csv
 data/eval/disagreements.csv
 data/eval/postings.csv
+data/eval/resumes_txt/
+data/eval/postings_txt/
+data/eval/my_resume.txtdata/eval/privacy_review.csv
+resume_fit_ci_output.txt
+data/eval/privacy_review.csv
+data/tuning/
