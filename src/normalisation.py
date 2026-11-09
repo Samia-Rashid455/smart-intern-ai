@@ -107,3 +107,10 @@ if __name__ == "__main__":
              "building scalable web services", "problem solving", "Tensorflow", "ReactJS"]
     for orig, mapped, sim, how in n.map_many(tests):
         print(f"{orig!r:36} -> {mapped!r:36} {sim:.2f} {how}")
+# --- additions from the tuning postings ---
+ALIASES.update({
+    "restful api": "rest api",
+    "restful api development": "rest api",
+    "restful web services": "rest api",
+    "software engineering": "software engineering",
+})

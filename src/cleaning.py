@@ -54,3 +54,7 @@ def clean_phrase(t, known=frozenset()):
             or DATE_LIKE.search(t) or any(w in BAD_WORDS for w in words)):
         return None
     return t
+
+# --- additions from the tuning postings ---
+DROP_START = DROP_START + ("maintaining ", "collaborate ", "writing ")
+BAD_WORDS = BAD_WORDS | {"attitude"}

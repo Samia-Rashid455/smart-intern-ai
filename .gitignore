@@ -22,3 +22,9 @@ AI-smart-intern/
 data/eval/my_resume.txt
 
 data/eval_fake/
+data/tuning/
+data/eval/pilot/
+data/eval/postings_txt/
+data/eval/resumes_txt/
+data/tuning/
+resume_fit_ci_output.txt
