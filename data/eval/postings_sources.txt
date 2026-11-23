@@ -1,4 +1,3 @@
-P04 | Company name | 2 Nov 2026 | link
-P04 | Company name | 2 Nov 2026 | link
-P06 | Company name | 3 Nov 2026 | link
-P07 | Company name | 3 Nov 2026 | link
+﻿id | company | date | link
+P02 | Marbill (Luna Group) | 2 Nov 2026 | link lost
+P06 | DartSyn | 3 Nov 2026 | link lost
