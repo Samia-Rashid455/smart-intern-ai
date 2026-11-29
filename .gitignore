@@ -28,3 +28,5 @@ data/eval/postings_txt/
 data/eval/resumes_txt/
 data/tuning/
 resume_fit_ci_output.txt
+data/eval/norm_labels.csv
+README.md.bak
