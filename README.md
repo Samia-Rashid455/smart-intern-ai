@@ -27,3 +27,7 @@ react-login/
     ├── utils/validators.js       email and password checks
     └── styles/                   one CSS file per component + global index.css
 ```
+
+Skill extraction was trained and evaluated on the TECH part of SkillSpan (Zhang et al., NAACL 2022), used under the CC BY 4.0 license. The Skill and Knowledge tags were merged into a single SKILL label.
+
+Skill normalisation was tested on skill-extraction-tech (Decorte et al., 2022), used under the CC BY 4.0 license. Its labels use ESCO v1.1.0.
