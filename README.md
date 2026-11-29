@@ -1,38 +1,29 @@
+# React login page
 
+## Run it
+```bash
+npm install
+npm run dev
+```
+Open the URL Vite prints (usually http://localhost:5173).
 
-## Data attribution
+Demo login: `demo@northwind.com` / `password123`
 
-This project uses the ESCO classification of the European Commission (ESCO, European Skills, Competences, Qualifications and Occupations). The skill list in master_skills.csv contains text adapted from ESCO and has been modified.
-
-This project includes information from the O*NET Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license. O*NET is a trademark of USDOL/ETA. This project has been modified and is not endorsed by USDOL/ETA.
-
-This service uses the ESCO classification of the European Commission (http://ec.europa.eu/esco). The skill list is an adapted version of ESCO.
-This project uses information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license (https://creativecommons.org/licenses/by/4.0/). The skill list was modified: example technologies were extracted, cleaned, lower-cased and merged with ESCO skills.
-
-This service uses the ESCO classification of the European Commission (http://ec.europa.eu/esco). The skill list is an adapted version of ESCO.
-This project uses information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license (https://creativecommons.org/licenses/by/4.0/). The skill list was modified: example technologies were extracted, cleaned, lower-cased and merged with ESCO skills.
-USDOL/ETA has not approved or endorsed these modifications.
-
-Evaluation scripts (eval_v2.py, freeze.py) must not be run on real labelled pairs before supervisor sign-off. eval_v2.py refuses to run without SIGNED_OFF.txt and an unbroken freeze record. Model files are shared via Google Drive.
-# smart-intern-ai
-
-This service uses the ESCO classification of the European Commission (http://ec.europa.eu/esco). The skill list is an adapted version of ESCO.
-This project uses information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license (https://creativecommons.org/licenses/by/4.0/). The skill list was modified: example technologies were extracted, cleaned, lower-cased and merged with ESCO skills.
-
-## How to use (ML package)
-
-Setup:
-    pip install -r requirements.txt
-
-Example:
-    import smartintern_ml as m
-
-    job = m.normalise(m.extract_skills(job_text))
-    cv = m.normalise(m.extract_skills(cv_text))
-    result = m.score(job, cv)
-    # result: match_pct, matched, gap, via, status
-
-Notes:
-- Call load() once at server start (it also loads automatically on first use).
-- The models run offline. Set HF_HUB_OFFLINE=1 if there is no internet.
-- Run tests with: pytest tests -q
+## Structure
+```
+react-login/
+├── index.html
+├── package.json
+├── vite.config.js
+└── src/
+    ├── main.jsx                  entry point
+    ├── App.jsx                   switches between login and welcome screen
+    ├── components/
+    │   ├── LoginPage.jsx         page layout
+    │   ├── LoginForm.jsx         form logic and state
+    │   ├── InputField.jsx        reusable input (label, error, show/hide password)
+    │   └── Welcome.jsx           screen shown after login
+    ├── services/authService.js   fake login; swap in your real API
+    ├── utils/validators.js       email and password checks
+    └── styles/                   one CSS file per component + global index.css
+```
