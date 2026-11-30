@@ -63,9 +63,25 @@ def normalise(skills):
     return _norm.normalise(skills)
 
 
+SOFT_SKILLS = {
+    "communication", "teamwork", "team work", "problem solving", "problem-solving",
+    "time management", "leadership", "collaboration", "adaptability", "creativity",
+    "critical thinking", "work ethic", "attention to detail", "interpersonal skills",
+    "organisation", "organization", "multitasking", "negotiation",
+}
+
+
+def _drop_soft(skills):
+    return [s for s in (skills or []) if str(s).lower().strip() not in SOFT_SKILLS]
+
+
 def score(job_skills, student_skills, preferred_skills=None):
     load()
-    return _scorer.score(job_skills, student_skills, preferred_skills)
+    return _scorer.score(
+        _drop_soft(job_skills),
+        _drop_soft(student_skills),
+        _drop_soft(preferred_skills) if preferred_skills is not None else None,
+    )
 
 
 if __name__ == "__main__":
